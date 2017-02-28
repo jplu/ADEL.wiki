@@ -1,0 +1,249 @@
+= ADEL
+
+
+[[_overview]]
+== Overview
+Move your app forward with the ADEL API
+
+
+=== Version information
+[%hardbreaks]
+__Version__ : 0.1.0
+
+
+=== Contact information
+[%hardbreaks]
+__Contact__ : Julien Plu
+
+
+=== URI scheme
+[%hardbreaks]
+__Host__ : adel.eurecom.fr
+__BasePath__ : /v1
+__Schemes__ : HTTP
+
+
+
+
+[[_paths]]
+== Paths
+
+[[_extract_post]]
+=== POST /extract
+
+==== Description
+Extract and type entities from a document
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**document** +
+__required__|The document or URL (pointing to a HTML document) to process|<<_extractdocument,ExtractDocument>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in the given output format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+* `text/turtle;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+* `text/plain;charset=utf-8`
+
+
+==== Tags
+
+* Extract
+
+
+[[_link_post]]
+=== POST /link
+
+==== Description
+Link entities from a document that has already been annotated with known
+surface forms
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**document** +
+__required__|The document you want to process|<<_linkdocument,LinkDocument>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in the given output format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+* `text/turtle;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+* `text/plain;charset=utf-8`
+
+
+==== Tags
+
+* Link
+
+
+[[_nerd_post]]
+=== POST /nerd
+
+==== Description
+Extract, type and link entities from a document
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**document** +
+__required__|The document or URL (pointing to a HTML document) to process|<<_nerddocument,NerdDocument>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in the given output format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+* `text/turtle;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+* `text/plain;charset=utf-8`
+
+
+==== Tags
+
+* Nerd
+
+
+
+
+[[_definitions]]
+== Definitions
+
+[[_error]]
+=== Error
+
+[options="header", cols=".^3,.^4"]
+|===
+|Name|Schema
+|**code** +
+__optional__|integer(int32)
+|**message** +
+__optional__|string
+|===
+
+
+[[_extractdocument]]
+=== ExtractDocument
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**content** +
+__optional__|Content of the processed document (content XOR URL must be specified)|string
+|**input** +
+__optional__|The content must respect one of these format. If "raw" the content is
+a raw text; if "nif" the content is in Turtle respecting the NIF
+vocabulary; if "html" the content is regularly marked up; if "ttml" or
+"srt" the content correspond to subtitles in their respecting format +
+**Default** : `"raw"`|enum (raw, nif, html, ttml, srt)
+|**output** +
+__optional__|The response can only be in one of the format. "nif", "conll", "brat",
+or "naf" +
+**Default** : `"nif"`|enum (nif, conll, brat, naf)
+|**url** +
+__optional__|Valid URL of a HTML document (content XOR URL must be specified)|string
+|===
+
+
+[[_linkdocument]]
+=== LinkDocument
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**content** +
+__optional__|Content of the processed document|string
+|**input** +
+__optional__|The content must respect one of these format. If "raw" the content is
+a raw text, if "nif" the content is in Turtle repecting the NIF
+vocabulary. +
+**Default** : `"raw"`|enum (raw, nif)
+|**output** +
+__optional__|The response can only be in one of the format. "nif", "tac", "brat",
+or "naf" +
+**Default** : `"nif"`|enum (nif, tac, brat, naf)
+|===
+
+
+[[_nerddocument]]
+=== NerdDocument
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**content** +
+__optional__|Content of the processed document (content XOR URL must be specified)|string
+|**input** +
+__optional__|The content must respect one of these format. If "raw" the content is
+a raw text; if "nif" the content is in Turtle respecting the NIF
+vocabulary; if "html" the content is regularly marked up; if "ttml"
+or "srt" the content correspond to subtitles in their respecting
+format +
+**Default** : `"raw"`|enum (raw, nif, html, srt, ttml)
+|**output** +
+__optional__|The response can only be in one of the format. "nif", "conll", "brat",
+or "naf" +
+**Default** : `"nif"`|enum (nif, conll, brat, naf)
+|**url** +
+__optional__|Valid URL of a HTML document (content XOR URL must be specified)|string
+|===
